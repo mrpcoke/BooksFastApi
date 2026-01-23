@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+    <title>Book Management</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4a90e2;
+            box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+        }
+
+        .btn-add {
+            background-color: #28a745;
+            color: #fff;
+        }
+
+        .btn-get {
+            background-color: #007bff;
+            color: #fff;
+        }
+
+        .btn-update {
+            background-color: #ffc107;
+            color: #333;
+        }
+
+        .btn-delete {
+            background-color: #dc3545;
+            color: #fff;
+        }
+
+        .footer-note {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Book Management</h2>
+
+        <form>
+                <!-- Dropdowns -->
+                <div class="form-group">
+                    <label for="bookId">Book Id</label>
+                    <select id="bookId" name="bookId">
+                        <option></option>
+                        <!--option value="">Select Book Id</option-->                      
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bookTitleSelect">Book Title</label>
+                    <select id="bookTitleSelect" name="bookTitleSelect">
+                        <option></option>
+                        <!--option value="">Select Book Title</option-->
+                     </select>
+                </div>
+
+            <div class="form-group">
+                <label for="title">Book Title</label>
+                <input type="text" id="title" name="title" placeholder="Enter book title">
+            </div>
+
+            <div class="form-group">
+                <label for="author">Author</label>
+                <input type="text" id="author" name="author" placeholder="Enter author name">
+            </div>
+
+            <div class="form-group">
+                <label for="year">Year Published</label>
+                <input type="text" id="year" name="year" placeholder="e.g. 2023">
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn-add" onclick="addBook()">Add</button>
+                <button type="button" class="btn-get" onclick="getAllBooks()">Get</button>
+                <button type="button" class="btn-update" onclick="updateBook()">Update</button>
+                <button type="button" class="btn-delete" onclick="deleteBook()">Delete</button>
+            </div>
+        </form>
+
+        <div class="footer-note">
+            CRUD Form UI – Ready for backend integration
+        </div>
+    </div>
+
+</body>
+
+</html>
