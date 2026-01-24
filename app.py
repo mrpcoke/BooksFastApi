@@ -6,6 +6,9 @@ from dotenv import load_dotenv
 import uvicorn
 import os
 
+#This is a FastAPI backend for a 
+#book database witb a raw html/css frontend 
+#Code written by Paul Coke blahblah
 
 #Create FastAPI object 
 app = FastAPI()
