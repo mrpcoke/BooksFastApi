@@ -8,7 +8,7 @@ import os
 
 #This is a FastAPI backend for a 
 #book database witb a raw html/css frontend 
-#Code written by Paul Coke blahblah
+#Code written by Paul Coke
 
 #Create FastAPI object 
 app = FastAPI()
