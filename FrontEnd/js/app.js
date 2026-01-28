@@ -1,7 +1,14 @@
+/*
+ This javascript code uses the Fetch API 
+ to connect to the FastAPI Python backend books app
+ All code written by Paul Coke 2026.
+*/
+
 function _(el) {
     return document.getElementById(el);
 }
 
+//Add a book to the DB
 function addBook() {
     
     const title = document.getElementById('title').value;
@@ -27,6 +34,7 @@ function addBook() {
     )
 }
 
+//Retrieve all books from the DB
 function getAllBooks() {
 
     const title = document.getElementById('title').value;
@@ -73,7 +81,7 @@ getAllBooks();//Run function and populate list when page loads
 //list when page loads
 document.getElementById('bookTitleSelect').addEventListener('change', getSingleBook);
 
-
+//Retrieve a single book from the DB
 function getSingleBook() {
 
     let title = _('title').value;
@@ -106,14 +114,13 @@ function getSingleBook() {
 
 }
 
+//Update a book in the DB
 function updateBook() {
     
     const title = document.getElementById('title').value;
     const author = document.getElementById('author').value;
     const year = document.getElementById('year').value;
     let bookId = parseInt(_('bookTitleSelect').value);
-
-    //console.log('Add book!!');
 
     if (confirm('Are you sure you want\nto update these details?')) {
         
@@ -138,6 +145,7 @@ function updateBook() {
     
 }
 
+//Delete a book from the DB
 function deleteBook() {
     
     const title = document.getElementById('title').value;
@@ -149,13 +157,7 @@ function deleteBook() {
 
     if (confirm('Are you sure you want\nto delete this book?')) {
         
-        /*let payload = JSON.stringify({
-            title: title,
-            author: author,
-            yearpublished: year,
-        });*/
-
-        fetch(`http://localhost:8000/books/${bookId}`, {
+            fetch(`http://localhost:8000/books/${bookId}`, {
             method: 'DELETE',
             headers: {
                 'Content-type': 'application/json'
